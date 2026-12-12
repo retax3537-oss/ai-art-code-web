@@ -1,0 +1,6 @@
+{
+  "name": "밥고리즘 (Bob-gorithm) - 오늘 뭐 먹지? 스마트 음식 추천",
+  "description": "배고픈 당신을 위한 스마트 AI 미식 알고리즘. 상황별 맞춤 추천, 랜덤 룰렛 가챠, 정밀 취향 필터링, 냉털 집밥 레시피까지 한 번에 해결하세요.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

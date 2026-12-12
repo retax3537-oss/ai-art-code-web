@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    font-family: "SF Pro Text", system-ui, -apple-system, BlinkMacSystemFont, "Inter", "Pretendard", sans-serif;
+    scroll-behavior: smooth;
+    color: #1d1d1f;
+    background-color: #ffffff;
+    font-size: 17px;
+    line-height: 1.47;
+    letter-spacing: -0.374px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: "SF Pro Display", system-ui, -apple-system, BlinkMacSystemFont, "Inter", "Pretendard", sans-serif;
+  }
+}
+
+/* Signature single drop-shadow reserved strictly for product photography resting on a surface */
+.product-surface-shadow {
+  box-shadow: 3px 5px 30px 0 rgba(0, 0, 0, 0.22);
+}
+
+/* System-wide Apple micro-interaction: scale(0.95) on press, focus outline #0071e3 */
+.btn-press {
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+}
+.btn-press:active {
+  transform: scale(0.95);
+}
+.btn-press:focus-visible {
+  outline: 2px solid #0071e3;
+  outline-offset: 2px;
+}
+
+/* Frosted parchment sub-nav & sticky bar */
+.frosted-parchment {
+  background-color: rgba(245, 245, 247, 0.8);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+}
+
+/* Subtle ticker marquee for real-time menu feed */
+@keyframes tickerScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: tickerScroll 45s linear infinite;
+}
+
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
