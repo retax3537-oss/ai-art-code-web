@@ -69,20 +69,23 @@ export const TasteProfileModal: React.FC<TasteProfileModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-2xl bg-white rounded-[18px] p-6 sm:p-8 border border-[#e0e0e0] max-h-[90vh] flex flex-col overflow-hidden">
-        {/* Close button */}
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="취향 분석 닫기"
-          className="btn-press absolute top-5 right-5 w-8 h-8 rounded-full flex items-center justify-center text-[#555558] hover:text-[#1d1d1f] bg-[#f5f5f7] cursor-pointer"
-        >
-          <X className="w-4 h-4" />
-        </button>
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/55 backdrop-blur-sm animate-in fade-in duration-200">
+      <div className="min-h-full flex items-center justify-center p-4">
+        <div className="relative w-full max-w-2xl bg-white rounded-[18px] border border-[#e0e0e0] max-h-[92vh] flex flex-col overflow-hidden">
+          {/* Close button */}
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="취향 분석 닫기"
+            className="btn-press absolute top-5 right-5 z-30 w-8 h-8 rounded-full flex items-center justify-center text-[#555558] hover:text-[#1d1d1f] bg-[#f5f5f7] cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+          </button>
 
-        {/* Modal Header */}
-        <div className="mb-5 pr-8">
+          {/* Scrollable Interior */}
+          <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-6 sm:p-8">
+            {/* Modal Header */}
+            <div className="mb-5 pr-8">
           <div className="flex items-center gap-1.5 text-[12px] font-semibold text-[#0066cc] mb-1">
             <Sparkles className="w-3.5 h-3.5" />
             <span>AI 취향 프로파일러</span>
@@ -212,7 +215,7 @@ export const TasteProfileModal: React.FC<TasteProfileModalProps> = ({
         )}
 
         {/* Top 3 Matched List */}
-        <div className="flex-1 overflow-y-auto space-y-2 mb-4">
+        <div className="space-y-2 mb-5">
           <div className="text-[12px] font-semibold text-[#7a7a7a] mb-2">
             실시간 취향 싱크로율 TOP 3
           </div>
@@ -272,13 +275,15 @@ export const TasteProfileModal: React.FC<TasteProfileModalProps> = ({
             )}
           </button>
 
-          <button
-            type="button"
-            onClick={onClose}
-            className="btn-press px-4 py-2 rounded-full bg-[#f5f5f7] hover:bg-[#e5e5e7] text-[#1d1d1f] text-[13px] font-normal cursor-pointer"
-          >
-            닫기
-          </button>
+            <button
+              type="button"
+              onClick={onClose}
+              className="btn-press px-4 py-2 rounded-full bg-[#f5f5f7] hover:bg-[#e5e5e7] text-[#1d1d1f] text-[13px] font-normal cursor-pointer"
+            >
+              닫기
+            </button>
+          </div>
+          </div>
         </div>
       </div>
     </div>
